@@ -99,6 +99,10 @@ function showPlan(names) {
 }
 
 function loadPlans() {
+  if (!Array.isArray(plans)) {
+  console.error('could not load plans:', plans);
+  return;
+  }
   fetch('/api/plans')
     .then((res) => res.json())
     .then((plans) => {
