@@ -102,31 +102,47 @@ function loadPlans() {
   fetch('/api/plans')
     .then((res) => res.json())
     .then((plans) => {
-      if (!Array.isArray(plans)) {
-        console.error('could not load plans', plans);
-        return;
-      }
       const list = document.getElementById('planList');
       list.replaceChildren();
-      if (!plans.length) {
-        list.textContent = 'no saved plans';
+
+      if (!Array.isArray(plans)) {
+        list.textContent = 'Could not load your plans. Try refreshing the page.';
+        console.error('could not load plans:', plans);
         return;
       }
+      if (!plans.length) {
+        list.textContent = 'No saved plans yet. Fill in the form to make one.';
+        return;
+      }
+
       plans.forEach((plan) => {
-        const item = document.createElement('li');
+        const card = document.createElement('div');
+        card.className = 'plan-card';
+
+        const title = document.createElement('h3');
+        title.textContent = plan.plan_name;
+
+        const dates = document.createElement('p');
+        dates.textContent = `${plan.start_date} to ${plan.end_date}`;
+
+        const places = document.createElement('p');
+        places.textContent = plan.locations.join(', ');
 
         const open = document.createElement('button');
         open.type = 'button';
-        open.textContent = '${plan.plan_name} (${plan.start_date} to ${plan.end_date})';
+        open.textContent = 'view forecast';
         open.addEventListener('click', () => openPlan(plan));
 
         const remove = document.createElement('button');
         remove.type = 'button';
         remove.textContent = 'delete';
         remove.addEventListener('click', () => deletePlan(plan));
+
+        card.append(title, dates, places, open, ' ', remove);
+        list.append(card);
       });
     });
-  }
+}
 
 function openPlan(plan) {
   document.getElementById('planName').value = plan.plan_name;

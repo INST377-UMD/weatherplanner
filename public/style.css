@@ -28,6 +28,30 @@ ul{
     padding: 10px;
 }
 
+#planList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.plan-card {
+  background: #e8f4fc;
+  border: 1px solid #ababab;
+  border-radius: 12px;
+  padding: 12px;
+  min-width: 200px;
+}
+
+.plan-card h3,
+.plan-card p {
+  margin: 4px 0;
+}
+
+#map {
+  height: 320px;
+}
+
 .results{
     text-align: center;
     margin: 5px;
