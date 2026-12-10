@@ -65,7 +65,7 @@ function showForecast({ name, region, latitude, longitude, daily }) {
 
 document.getElementById('showWeather').addEventListener('click', (event) => {
   event.preventDefault();
-  if (!document.getElementById('planForm').reportValidity()) return;
+  if (!document.getElementById('planName').reportValidity()) return;
 
   const names = [...document.querySelectorAll('.location')].map((i) => i.value.trim());
 
