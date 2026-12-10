@@ -1,7 +1,6 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const supabaseClient = require('@supabase/supabase-js');
-const { isValidStateAbbreviation } = require('usa-state-validator');
 const dotenv = require('dotenv');
 
 const app = express();
@@ -15,67 +14,6 @@ app.use(express.static(__dirname + '/public'));
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
-
-app.get('/', (req, res) => {
-  res.sendFile('public/home.html', { root: __dirname });
-});
-
-app.get('/customers', async (req, res) => {
-  console.log('Attempting to get all Customers');
-
-  const { data, error } = await supabase.from('customer').select();
-
-  if (error) {
-    console.log(`Error: ${JSON.stringify(error)}`);
-    res.statusCode = 500;
-    res.json({
-      message: 'An error occurred when attempting to retrieve your data',
-    });
-  } else {
-    console.log(`Recieved Data: ${JSON.stringify(data)}`);
-    res.json(data);
-  }
-});
-
-app.post('/customer', async (req, res) => {
-  console.log('Attempting to add Customer');
-  console.log(`Request: ${JSON.stringify(req.body)}`);
-
-  const firstName = req.body.firstName;
-  const lastName = req.body.lastName;
-  const state = req.body.state;
-
-  if (!isValidStateAbbreviation(state)) {
-    console.log(`State: ${state} is Invalid`);
-    res.statusCode = 400;
-    res.json({
-      message: `${state} is not a valid 2 Letter Abbreviation for a state`,
-    });
-    return;
-  }
-
-  const { data, error } = await supabase
-    .from('customer')
-    .insert([
-      {
-        customer_first_name: firstName,
-        customer_last_name: lastName,
-        customer_state: state,
-      },
-    ])
-    .select();
-
-  if (error) {
-    console.log(`Error: ${JSON.stringify(error)}`);
-    res.statusCode = 500;
-    res.json({
-      message: 'An error occurred when attempting to save your data',
-    });
-  } else {
-    console.log(`Saved Data: ${JSON.stringify(data)}`);
-    res.json(data);
-  }
-});
 
 
 app.get('/api/weather', async (req, res) => {
@@ -116,6 +54,37 @@ app.get('/api/weather', async (req, res) => {
   } catch (err) {
     res.status(500).json({ error: 'could not reach the weather service' });
   }
+});
+
+app.post('/api/plans', async (req, res) => {
+  const { planName, locations, startDate, endDate } = req.body;
+  if (!planName || !Array.isArray(locations) || !locations.length || !startDate || !endDate) {
+    return res.status(400).json({ error: 'planName, locations, startDate and endDate are required' });
+  }
+
+  const { data, error } = await supabase
+    .from('plans')
+    .insert([{ plan_name: planName, locations, start_date: startDate, end_date: endDate }])
+    .select();
+
+  if (error) {
+    console.log(`Error: ${JSON.stringify(error)}`);
+    return res.status(500).json({ error: 'could not save the plan' });
+  }
+  res.json(data[0]);
+});
+
+app.get('/api/plans', async (req, res) => {
+  const { data, error } = await supabase
+    .from('plans')
+    .select()
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.log(`Error: ${JSON.stringify(error)}`);
+    return res.status(500).json({ error: 'could not load plans' });
+  }
+  res.json(data);
 });
 
 app.listen(port, () => {
