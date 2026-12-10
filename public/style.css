@@ -28,6 +28,12 @@ ul{
     padding: 10px;
 }
 
+.results{
+    text-align: center;
+    margin: 5px;
+    padding: 10px;
+}
+
 #map {
   height: 320px;
 }
