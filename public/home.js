@@ -99,26 +99,34 @@ function showPlan(names) {
 }
 
 function loadPlans() {
-  if (!Array.isArray(plans)) {
-  console.error('could not load plans:', plans);
-  return;
-  }
   fetch('/api/plans')
     .then((res) => res.json())
     .then((plans) => {
+      if (!Array.isArray(plans)) {
+        console.error('could not load plans', plans);
+        return;
+      }
       const list = document.getElementById('planList');
       list.replaceChildren();
+      if (!plans.length) {
+        list.textContent = 'no saved plans';
+        return;
+      }
       plans.forEach((plan) => {
         const item = document.createElement('li');
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.textContent = `${plan.plan_name} (${plan.start_date} to ${plan.end_date})`;
-        button.addEventListener('click', () => openPlan(plan));
-        item.append(button);
-        list.append(item);
+
+        const open = document.createElement('button');
+        open.type = 'button';
+        open.textContent = '${plan.plan_name} (${plan.start_date} to ${plan.end_date})';
+        open.addEventListener('click', () => openPlan(plan));
+
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = 'delete';
+        remove.addEventListener('click', () => deletePlan(plan));
       });
     });
-}
+  }
 
 function openPlan(plan) {
   document.getElementById('planName').value = plan.plan_name;
@@ -126,6 +134,24 @@ function openPlan(plan) {
   endDate.value = plan.end_date;
   setLocations(plan.locations);
   showPlan(plan.locations);
+  document.getElementById('planDetails').hidden = false;
+}
+
+function deletePlan(plan) {
+  if (!confirm(`Delete plan "${plan.plan_name}"?`)) return;
+
+  fetch(`api/plans/${plan.id}`, {method: 'DELETE'})
+  .then((res) => {
+    if(!res.ok) throw new Error('could not delete plan');
+
+    if (document.getElementById('planTitle').textContent === plan.plan_name) {
+        document.getElementById('planDetails').hidden = true;
+    }
+    loadPlans();
+  })
+  .catch((error) => {
+    console.error('Error deleting plan:', error);
+  });
 }
 
 function savePlan(names) {
@@ -149,5 +175,3 @@ document.getElementById('showWeather').addEventListener('click', (event) => {
   savePlan(names);
   showPlan(names);
 });
-
-loadPlans();

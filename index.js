@@ -90,6 +90,23 @@ app.get('/api/plans', async (req, res) => {
   res.json(data);
 });
 
+app.delete('/api/plans/:id', async (req, res) => {
+  const { data, error } = await supabase
+    .from('plans')
+    .delete()
+    .eq('id', req.params.id)
+    .select();
+
+  if (error) {
+    console.log(`Error: ${JSON.stringify(error)}`);
+    return res.status(500).json({ error: 'could not delete the plan' });
+  }
+  if (!data.length) {
+    return res.status(404).json({ error: 'plan not found' });
+  }
+  res.json({ deleted: data[0].id });
+});
+
 app.listen(port, () => {
   console.log(`App is available on port: ${port}`);
 });
