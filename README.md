@@ -10,4 +10,4 @@ weatherplanner can be used for...
 
 weatherplanner is designed for desktop viewing. the website has not been designed with mobile in mind, and it has not been tested outside of the chrome browser. 
 
-#developer manual
+# developer manual
