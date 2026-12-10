@@ -1,4 +1,4 @@
-const form = document.getElementById('planner');
+const form = document.getElementById('planForm');
 const results = document.getElementById('results');
 const startDate = document.getElementById('startDate');
 const endDate = document.getElementById('endDate');
@@ -14,12 +14,13 @@ for (const input of [startDate, endDate]) {
 }
 startDate.addEventListener('change', () => (endDate.min = startDate.value));
 
-document.getElementById('addLocation').addEventListener('click', () => {
+function addLocationRow(value = '') {
   const input = document.createElement('input');
   input.type = 'text';
   input.className = 'location';
   input.placeholder = 'another city';
   input.required = true;
+  input.value = value;
   const remove = document.createElement('button');
   remove.type = 'button';
   remove.textContent = 'remove';
@@ -27,10 +28,9 @@ document.getElementById('addLocation').addEventListener('click', () => {
   row.append('location: ', input, ' ', remove);
   remove.addEventListener('click', () => row.remove());
   document.getElementById('locations').append(row);
-});
+}
 
 document.getElementById('addLocation').addEventListener('click', () => addLocationRow());
-
 function setLocations(names) {
   document.querySelectorAll('#locations div').forEach((row) => row.remove());
   document.querySelector('.location').value = names[0];
