@@ -1,7 +1,6 @@
 {
   "name": "weather-planner",
   "version": "1.0.0",
-  "type": "module",
   "description": "Week 13 Sample app for Vercel Deployment",
   "homepage": "https://github.com/anmoldash98/inst377-week13-sampleapp-fa26#readme",
   "bugs": {
