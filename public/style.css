@@ -1,0 +1,30 @@
+.body{
+    font-family: 'Courier New', Courier, monospace;
+}
+
+ul{
+    list-style-type: none; 
+    padding: 0; 
+    margin: 0; 
+}
+.ulelement{
+    float:center;
+    margin:0;
+    padding:4px;
+    width: 80px;
+    display:inline-block;
+}
+
+.nav{
+    background-color: rgb(200, 200, 200);
+    overflow: hidden;
+    text-align: center;
+    margin:5px;
+}
+
+.planner{
+    text-align: center;
+    margin: 5px;
+    padding: 10px;
+}
+

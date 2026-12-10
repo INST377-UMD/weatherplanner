@@ -1,0 +1,50 @@
+<html>
+    <head>
+        <link href="style.css" rel="stylesheet" type="text/css" media="all">
+        <script src="home.js" defer></script>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+        <title>weather planner</title>
+    </head>
+
+    
+    <body>
+        <div class = "body">
+        <h1>Weather Planner</h1>
+        <section class="nav">
+            <ul>
+                <li class="ulelement">
+                    <a href="home.html">Home</a>
+                </li>
+
+                <li class="ulelement">
+                    <a href="about.html">About</a>
+                </li>
+            </ul>
+        </section>
+
+        <div class="planner">
+            <form id="planner">
+                plan name: <input type="text" id="planName" required><br>
+            <div id="locations">
+            location: <input type="text" class="location" placeholder="city name, e.g. Greenville" required>
+            <button type="button" id="addLocation">+ add location</button>    
+            </div>
+            start date: <input type="date" id="startDate" required><br>
+            end date: <input type="date" id="endDate" required><br>
+            <button type="button" id="showWeather">show me the weather!</button>
+            </form>
+
+        </div>
+
+    <section id="plan" hidden>
+        <h2 id="planTitle"></h2>
+        <div id="map"></div>
+        <div id="results"></div>
+    </section>
+    </div>
+    <footer>
+
+    </footer>
+    </body>
+</html>
