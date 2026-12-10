@@ -29,6 +29,14 @@ document.getElementById('addLocation').addEventListener('click', () => {
   document.getElementById('locations').append(row);
 });
 
+document.getElementById('addLocation').addEventListener('click', () => addLocationRow());
+
+function setLocations(names) {
+  document.querySelectorAll('#locations div').forEach((row) => row.remove());
+  document.querySelector('.location').value = names[0];
+  names.slice(1).forEach((name) => addLocationRow(name));
+}
+
 function getWeather(location) {
   const params = new URLSearchParams({ location, start: startDate.value, end: endDate.value });
   return fetch(`/api/weather?${params}`).then((res) =>
@@ -63,13 +71,8 @@ function showForecast({ name, region, latitude, longitude, daily }) {
   L.marker([latitude, longitude]).addTo(markers).bindPopup(name);
 }
 
-document.getElementById('showWeather').addEventListener('click', (event) => {
-  event.preventDefault();
-  if (!document.getElementById('planName').reportValidity()) return;
-
-  const names = [...document.querySelectorAll('.location')].map((i) => i.value.trim());
-
-  document.getElementById('plan').hidden = false;
+function showPlan(names) {
+  document.getElementById('planDetails').hidden = false;
   document.getElementById('planTitle').textContent = document.getElementById('planName').value;
   results.replaceChildren();
 
@@ -93,4 +96,54 @@ document.getElementById('showWeather').addEventListener('click', (event) => {
       map.fitBounds(markers.getBounds(), { maxZoom: 10, padding: [30, 30] });
     }
   });
+}
+
+function loadPlans() {
+  fetch('/api/plans')
+    .then((res) => res.json())
+    .then((plans) => {
+      const list = document.getElementById('planList');
+      list.replaceChildren();
+      plans.forEach((plan) => {
+        const item = document.createElement('li');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = `${plan.plan_name} (${plan.start_date} to ${plan.end_date})`;
+        button.addEventListener('click', () => openPlan(plan));
+        item.append(button);
+        list.append(item);
+      });
+    });
+}
+
+function openPlan(plan) {
+  document.getElementById('planName').value = plan.plan_name;
+  startDate.value = plan.start_date;
+  endDate.value = plan.end_date;
+  setLocations(plan.locations);
+  showPlan(plan.locations);
+}
+
+function savePlan(names) {
+  return fetch('/api/plans', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      planName: document.getElementById('planName').value,
+      locations: names,
+      startDate: startDate.value,
+      endDate: endDate.value,
+    }),
+  }).then(loadPlans);
+}
+
+document.getElementById('showWeather').addEventListener('click', (event) => {
+  event.preventDefault();
+  if (!document.getElementById('planForm').reportValidity()) return;
+
+  const names = [...document.querySelectorAll('.location')].map((i) => i.value.trim());
+  savePlan(names);
+  showPlan(names);
 });
+
+loadPlans();
