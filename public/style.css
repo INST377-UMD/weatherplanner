@@ -156,7 +156,7 @@ footer {
   width: 50%
 }
 
-results{
+#results{
   width: 100%;
   border-collapse: collapse;
   margin: 12px 0;
