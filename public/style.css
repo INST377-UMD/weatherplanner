@@ -156,10 +156,10 @@ footer {
   width: 50%
 }
 
-.results{
-    text-align: center;
-    margin: 5px;
-    padding: 10px;
+results{
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
 }
 
 #map {
