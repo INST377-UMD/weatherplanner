@@ -47,6 +47,7 @@ ul{
 }
 .left {
   float: left;
+  border-radius: 25px;
   width: 40%;
   margin: 80px;
   padding: 50px;
@@ -55,6 +56,7 @@ ul{
 
 .right {
   float: right;
+  border-radius: 25px;
   width: 30%;
   margin: 80px;
   padding: 50px;
@@ -73,6 +75,43 @@ footer {
   padding: 10px;
 }
 /* planner */
+
+.container {
+  width:90%;
+  max-width: 700px;
+  margin: 24px auto;
+}
+.tabs {
+  display: flex;
+  gap: 10px;
+}
+
+.tab {
+  flex: 1;
+  padding: 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: #C0D6E2;
+  border: 2px solid transparent;
+  border-radius: 16px 16px 0 0;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: #dbf2ff;
+  border-color: #5B8CA6;
+}
+
+.panel {
+  display: none;
+  padding: 16px;
+  border: 2px solid #5B8CA6;
+  border-radius: 0 0 16px 16px;
+}
+
+.panel.active {
+  display: block;
+}
 .planner, .plan{
     max-width: 400px;
     text-align: center;

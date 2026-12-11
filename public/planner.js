@@ -180,7 +180,7 @@ function renderPlans() {
 }
 
 function loadPlans() {
-  document.getElementById('planList').textContent = 'Loading your plans...';
+  document.getElementById('planList').textContent = 'No plans yet, you should add one!';
   fetch('/api/plans')
     .then((res) => res.json())
     .then((plans) => {
@@ -248,4 +248,18 @@ document.getElementById('showWeather').addEventListener('click', (event) => {
   savePlan(names);
   showPlan(names);
 });
+
+const tabs = document.querySelectorAll('.tab');
+const panels = document.querySelectorAll('.panel');
+
+tabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    tabs.forEach((t) => t.classList.remove('active'));
+    panels.forEach((p) => p.classList.remove('active'));
+
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.target).classList.add('active');
+  });
+});
+
 loadPlans();

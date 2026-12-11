@@ -29,6 +29,14 @@
 
         <h1 class="title">Weather Planner</h1>
         <hr>
+
+        <div class="container">
+        <div class="tabs">
+            <button class="tab active" data-target="planner-panel">Weather Planner</button>
+            <button class="tab" data-target="plans-panel">Plans</button>
+        </div>
+
+    <section id="planner-panel" class="panel active">
         <div class="planner">
             <form id="planForm">
                 plan name: <input type="text" id="planName" required><br>
@@ -40,20 +48,23 @@
             end date: <input type="date" id="endDate" required><br>
             <button type="button" id="showWeather">show me the weather!</button>
             </form>
-
-        </div>
-
-    <section id="plan">
-        <h2>Your plans</h2>
-        <div id="planList"></div>
-
-        <div id="planDetails" hidden>
-            <h2 id="planTitle"></h2>
-            <div id="map"></div>
-            <div id="results"></div>
         </div>
     </section>
 
+    <section id="plans-panel" class="panel">
+        <section id="plan">
+            <h2>Your plans</h2>
+            <div id="planList"></div>
+
+            <div id="planDetails" hidden>
+                <h2 id="planTitle"></h2>
+                <div id="map"></div>
+                <div id="results"></div>
+            </div>
+        </section>
+    </section>
+    </div>
+    
     </div>
     <footer>
         <div class="socials">
