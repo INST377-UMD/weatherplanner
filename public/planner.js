@@ -140,76 +140,59 @@ function showPlan(names) {
   });
 }
 
+let savedPlans = [];
+
+function renderPlans() {
+  const list = document.getElementById('planList');
+  list.replaceChildren();
+
+  if (!savedPlans.length) {
+    list.textContent = 'No saved plans yet. Fill in the form to make one.';
+    return;
+  }
+
+  savedPlans.forEach((plan) => {
+    const card = document.createElement('div');
+    card.className = 'plan-card';
+
+    const title = document.createElement('h3');
+    title.textContent = plan.plan_name;
+
+    const dates = document.createElement('p');
+    dates.textContent = `${plan.start_date} to ${plan.end_date}`;
+
+    const places = document.createElement('p');
+    places.textContent = plan.locations.join(', ');
+
+    const open = document.createElement('button');
+    open.type = 'button';
+    open.textContent = 'view forecast';
+    open.addEventListener('click', () => openPlan(plan));
+
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = 'delete';
+    remove.addEventListener('click', () => deletePlan(plan));
+
+    card.append(title, dates, places, open, ' ', remove);
+    list.append(card);
+  });
+}
+
 function loadPlans() {
+  document.getElementById('planList').textContent = 'Loading your plans...';
   fetch('/api/plans')
     .then((res) => res.json())
     .then((plans) => {
-      const list = document.getElementById('planList');
-      list.replaceChildren();
-
       if (!Array.isArray(plans)) {
-        list.textContent = 'Could not load your plans. Try refreshing the page.';
+        document.getElementById('planList').textContent =
+          'Could not load your plans. Try refreshing the page.';
         console.error('could not load plans:', plans);
         return;
       }
-      if (!plans.length) {
-        list.textContent = 'No saved plans yet. Fill in the form to make one.';
-        return;
-      }
-
-      plans.forEach((plan) => {
-        const card = document.createElement('div');
-        card.className = 'plan-card';
-
-        const title = document.createElement('h3');
-        title.textContent = plan.plan_name;
-
-        const dates = document.createElement('p');
-        dates.textContent = `${plan.start_date} to ${plan.end_date}`;
-
-        const places = document.createElement('p');
-        places.textContent = plan.locations.join(', ');
-
-        const open = document.createElement('button');
-        open.type = 'button';
-        open.textContent = 'view forecast';
-        open.addEventListener('click', () => openPlan(plan));
-
-        const remove = document.createElement('button');
-        remove.type = 'button';
-        remove.textContent = 'delete';
-        remove.addEventListener('click', () => deletePlan(plan));
-
-        card.append(title, dates, places, open, ' ', remove);
-        list.append(card);
-      });
+      savedPlans = plans;
+      renderPlans();
     });
-}
-
-function openPlan(plan) {
-  document.getElementById('planName').value = plan.plan_name;
-  startDate.value = plan.start_date;
-  endDate.value = plan.end_date;
-  setLocations(plan.locations);
-  showPlan(plan.locations);
-  document.getElementById('planDetails').hidden = false;
-}
-
-function deletePlan(plan) {
-  if (!confirm(`Delete plan "${plan.plan_name}"?`)) return;
-
-  fetch(`api/plans/${plan.id}`, {method: 'DELETE'})
-  .then((res) => {
-    if(!res.ok) throw new Error('could not delete plan');
-
-    if (document.getElementById('planTitle').textContent === plan.plan_name) {
-        document.getElementById('planDetails').hidden = true;
-    }
-    loadPlans();
-  })
-  .catch((error) => {
-    console.error('Error deleting plan:', error);
-  });
 }
 
 function savePlan(names) {
@@ -222,7 +205,39 @@ function savePlan(names) {
       startDate: startDate.value,
       endDate: endDate.value,
     }),
-  }).then(loadPlans);
+  })
+    .then((res) =>
+      res.json().then((data) => {
+        if (!res.ok) throw new Error(data.error);
+        savedPlans.unshift(data); // newest first, matches the server's order
+        renderPlans();
+      })
+    )
+    .catch((err) => console.error(err));
+}
+
+function deletePlan(plan) {
+  if (!confirm(`Delete "${plan.plan_name}"?`)) return;
+
+  fetch(`/api/plans/${plan.id}`, { method: 'DELETE' })
+    .then((res) => {
+      if (!res.ok) throw new Error('delete failed');
+      if (document.getElementById('planTitle').textContent === plan.plan_name) {
+        document.getElementById('planDetails').hidden = true;
+      }
+      savedPlans = savedPlans.filter((p) => p.id !== plan.id);
+      renderPlans();
+    })
+    .catch((err) => console.error(err));
+}
+
+function openPlan(plan) {
+  document.getElementById('planName').value = plan.plan_name;
+  startDate.value = plan.start_date;
+  endDate.value = plan.end_date;
+  setLocations(plan.locations);
+  showPlan(plan.locations);
+  document.getElementById('planDetails').hidden = false;
 }
 
 document.getElementById('showWeather').addEventListener('click', (event) => {
