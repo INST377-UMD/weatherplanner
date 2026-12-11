@@ -52,6 +52,12 @@ ul{
   height: 320px;
 }
 
+.chart-box {
+  position: relative;
+  height: 250px;
+  margin-bottom: 12px;
+}
+
 .results{
     text-align: center;
     margin: 5px;

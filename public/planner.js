@@ -3,6 +3,7 @@ const results = document.getElementById('results');
 const startDate = document.getElementById('startDate');
 const endDate = document.getElementById('endDate');
 let map, markers;
+let charts = [];
 
 
 const toISO = (d) => d.toLocaleDateString('en-CA'); 
@@ -59,6 +60,43 @@ function addCard(title) {
 
 function showForecast({ name, region, latitude, longitude, daily }) {
   const card = addCard(`${name}, ${region}`);
+
+  const chartBox = document.createElement('div');
+  chartBox.className = 'chart-box';
+  const canvas = document.createElement('canvas');
+  chartBox.append(canvas);
+  card.append(chartBox);
+
+  charts.push(
+    new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: daily.time,
+        datasets: [
+          {
+            label: 'High (°F)',
+            data: daily.temperature_2m_max,
+            borderColor: '#d9534f',
+            backgroundColor: '#d9534f',
+            tension: 0.3,
+          },
+          {
+            label: 'Low (°F)',
+            data: daily.temperature_2m_min,
+            borderColor: '#2a7fba',
+            backgroundColor: '#2a7fba',
+            tension: 0.3,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { y: { title: { display: true, text: '°F' } } },
+      },
+    })
+  );
+
   const table = document.createElement('table');
   table.innerHTML = '<tr><th>date</th><th>high</th><th>low</th><th>rain chance</th></tr>';
   daily.time.forEach((date, i) => {
@@ -70,7 +108,6 @@ function showForecast({ name, region, latitude, longitude, daily }) {
   card.append(table);
   L.marker([latitude, longitude]).addTo(markers).bindPopup(name);
 }
-
 function showPlan(names) {
   document.getElementById('planDetails').hidden = false;
   document.getElementById('planTitle').textContent = document.getElementById('planName').value;
@@ -83,9 +120,14 @@ function showPlan(names) {
     }).addTo(map);
     markers = L.featureGroup().addTo(map);
   }
+  charts.forEach((chart) => chart.destroy());
+  charts = [];
   markers.clearLayers();
 
   Promise.allSettled(names.map(getWeather)).then((outcomes) => {
+    charts.forEach((chart) => chart.destroy());
+    charts = [];
+    results.replaceChildren();
     results.replaceChildren();
     outcomes.forEach((outcome, i) => {
       if (outcome.status === 'fulfilled') showForecast(outcome.value);
