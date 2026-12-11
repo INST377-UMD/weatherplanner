@@ -248,3 +248,4 @@ document.getElementById('showWeather').addEventListener('click', (event) => {
   savePlan(names);
   showPlan(names);
 });
+loadPlans();
