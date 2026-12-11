@@ -156,12 +156,6 @@ footer {
   width: 50%
 }
 
-#results{
-  width: 100%;
-  border-collapse: collapse;
-  margin: 12px 0;
-}
-
 #map {
   height: 320px;
   width: 320px;
