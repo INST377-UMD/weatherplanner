@@ -1,14 +1,30 @@
-.body{
+
+body{
     font-family: 'Courier New', Courier, monospace;
+    background-color: #e2f1f5;
 }
 
-ul{
+.title{
+    text-align: center;
+    color: #5B8CA6;
+    font-size: 40px;
+    margin-bottom: 20px;
+    padding: 10px;
+}
+p, h2, ul,ol{
+  color: #5B8CA6;  
+  font-size: 20px;
+    line-height: 1.5;
+    margin: 10px;
+}
+
+ul{ 
     list-style-type: none; 
     padding: 0; 
     margin: 0; 
 }
 .ulelement{
-    float:center;
+    float: center;
     margin:0;
     padding:4px;
     width: 80px;
@@ -16,19 +32,56 @@ ul{
 }
 
 .nav{
-    background-color: rgb(200, 200, 200);
+    font-size: 25px;
+    background-color: #C0D6E2;
     overflow: hidden;
     text-align: center;
     margin:5px;
 }
+/* home&about */
+.box{
+  text-align: center;
+    margin: auto;
+    padding: 0px;
+    width:60%;
+}
+.left {
+  float: left;
+  width: 40%;
+  margin: 80px;
+  padding: 50px;
+  background-color: #C0D6E2;
+}
 
+.right {
+  float: right;
+  width: 30%;
+  margin: 80px;
+  padding: 50px;
+  background-color: #C0D6E2;
+}
+
+footer {
+  position: absolute;
+  width:100%;
+  height: 50px;
+  bottom: 0;
+  background-color: #C0D6E2;
+}
+.socials{
+  text-align: center;
+  padding: 10px;
+}
+/* planner */
 .planner, .plan{
+    max-width: 400px;
     text-align: center;
-    margin: 5px;
-    padding: 10px;
+    margin: 5px auto;
+    padding: 30px;
 }
 
 #planList {
+  padding:20px;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -37,7 +90,7 @@ ul{
 
 .plan-card {
   background: #e8f4fc;
-  border: 1px solid #ababab;
+  border: 1px solid #5B8CA6;
   border-radius: 12px;
   padding: 12px;
   min-width: 200px;

@@ -1,17 +1,15 @@
 {
   "name": "weather-planner",
   "version": "1.0.0",
-  "description": "Week 13 Sample app for Vercel Deployment",
-  "homepage": "https://github.com/anmoldash98/inst377-week13-sampleapp-fa26#readme",
-  "bugs": {
-    "url": "https://github.com/anmoldash98/inst377-week13-sampleapp-fa26/issues"
-  },
+  "description": "Weather planner INSt377 Final",
+  "homepage": "https://github.com/Iuumi/weatherplanner",
+
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anmoldash98/inst377-week13-sampleapp-fa26.git"
+    "url": "git+https://github.com/Iuumi/weatherplanner.git"
   },
   "license": "ISC",
-  "author": "Anmol Dash",
+  "author": "Megan Lu",
   "main": "index.js",
   "scripts": {
     "start": "nodemon -e '*'",
